@@ -1,25 +1,23 @@
-import requests
-from datetime import datetime ,timedelta
-import pandas as pd
-today=datetime.now()
-#%%
-week=today - timedelta(days=7)
-print(week)
-end_date=today.strftime("%Y-%m-%d")
-start_date=week.strftime("%Y-%m-%d")
-latitude=input("enter the latitude:")
-longitude=input("enter the longitude:")
+class Teacher:
+    def __init__(self,name,salary,exp):
+        self.name=name
+        self.salary=salary
+        self.exp=exp
+    def bonus(self,bonus):
+    
+        return self.salary*bonus
+class Faculty(Teacher):
+    def faculty(self):
+        print("this collage only has Sciece faculty")
 
-url=f"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&daily=temperature_2m_max,temperature_2m_min&start_date={start_date}&end_date={end_date}&timezone=Asia/Kolkata"
-response=requests.get(url)
-data=response.json()
-daily=data["daily"]
-#%%
-df=pd.DataFrame({
-    "Dates":daily["time"],
-    "Max_temp":daily["temperature_2m_max"],
-    "Min_temp":daily["temperature_2m_min"]
-})
-#%%
-print(data)
-print(df)
+
+teacher1=Teacher("Himanashu",1000,5)
+teacher1.bonus(0.5) 
+teacher2=Teacher("Rahul",12222,6)
+if teacher1.exp>teacher2.exp:
+    print("here teacher 1 has more experience!")
+else:
+    print("Here teacher 2 has more experience")
+Teacher3=Faculty("ayush",1000,6)
+print(Teacher3.bonus(0.6))
+
